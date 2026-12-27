@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IMPA 67 &amp; MIL-DTL-18001L Marine Hull &amp; Ballast Anode Calculator | IMO IHM Cd-Free MTO</title>
+  <meta name="description" content="Interactive IMPA Chapter 67 (673401-673601) and MIL-DTL-18001L ship hull and ballast tank sacrificial anode drydock MTO calculator. Compare ASTM B418 Type I marine zinc vs IMO IHM cadmium-free HYAL Al-Zn-In aluminum anodes.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/impa-67-marine-hull-ballast-anode-selector/">
+  <meta property="og:title" content="IMPA 67 &amp; MIL-DTL-18001L Ship Drydock Sacrificial Anode Calculator &amp; Cd-Free Cross-Reference">
+  <meta property="og:description" content="Size 2.5 to 5-year drydock vessel hull, stern, sea-chest, and ballast tank sacrificial anodes per ISO 15589-2 and DNV-RP-B401 with 1-click IMPA 67 cross-reference and unlocked Excel MTO.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "IMPA Chapter 67 & MIL-DTL-18001L Marine Sacrificial Anode Drydock MTO Calculator",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jiaozuo Huayu Magnesium Co., Ltd. (CathPro)",
+          "url": "https://www.cathprocp.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-159-7878-1890",
+            "email": "sales@cathprocp.com",
+            "contactType": "sales"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can HYAL Al-Zn-In aluminum anodes replace IMPA 673401-673551 and MIL-DTL-18001L zinc hull anodes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Per ISO 15589-2 and DNV-RP-B401, Al-Zn-In sacrificial aluminum alloy delivers 2,000 Ah/kg design capacity in seawater compared with 780 Ah/kg for ASTM B418 Type I zinc, reducing anode deadweight by approximately 60% while eliminating cadmium to satisfy IMO MEPC.379(80) Inventory of Hazardous Materials (IHM) compliance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does DNV Type Approval Certificate TAS0000505 cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) certifies CathPro's HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and shipboard installation are assessed separately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are ship hull sacrificial anode counts rounded to an even number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "External hull, bilge keel, stern aperture, and bow thruster anodes are welded symmetrically on Port and Starboard sides to maintain balanced current distribution across frames and rudder stock."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --warn-bg: #fef9c3;
+      --warn-bdr: #eab308;
+      --target-size: 44px;
+    }
+    @media (pointer: coarse) {
+      :root { --target-size: 48px; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; line-height: 1.25; }
+    p, li { text-wrap: pretty; }
+    .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    header.topbar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 1.25rem 1rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 1rem; }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      background: #1e293b;
+      color: #7dd3fc;
+      border: 1px solid #334155;
+      border-radius: 4px;
+    }
+    .top-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .top-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .top-links a:hover { background: #1e293b; color: #fff; }
+    header h1 { font-size: clamp(1.35rem, 2.6vw, 1.95rem); margin-bottom: 0.4rem; color: #fff; }
+    header p.sub { margin: 0; color: #cbd5e1; font-size: 0.95rem; max-width: 880px; }
+
+    main { padding: 1.5rem 0 3rem; }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 960px) {
+      .grid-main { grid-template-columns: 440px 1fr; align-items: start; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    fieldset {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 1rem;
+      margin: 0 0 1rem 0;
+      min-inline-size: 0;
+    }
+    legend {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--slate);
+      padding: 0 0.4rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.9rem;
+    }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+    input[type="number"], input[type="text"], input[type="search"], select {
+      font: inherit;
+      font-size: max(1rem, 16px);
+      padding: 0.55rem 0.7rem;
+      min-height: var(--target-size);
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--navy);
+      width: 100%;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      min-height: var(--target-size);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .radio-opt input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); margin: 0; }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+    }
+    .btn-primary:hover { background: #075985; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.75rem;
+    }
+    .kpi.gov { border-left-color: var(--wa); background: #f0fdf4; }
+    .kpi-lbl { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-top: 0.15rem; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .cta-panel {
+      background: #f0fdf4;
+      border: 2px solid #16a34a;
+      border-radius: 6px;
+      padding: 1.1rem;
+      margin: 1.25rem 0;
+    }
+    .cta-panel h3 { font-size: 1.05rem; color: #14532d; margin-bottom: 0.35rem; }
+    .cta-panel p { margin: 0 0 0.85rem 0; font-size: 0.88rem; color: #166534; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .btn-wa, .btn-link, .btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      flex: 1 1 260px;
+    }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-link {
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--navy);
+      flex: 1 1 220px;
+    }
+    .btn-link:hover { background: var(--slate); }
+    .btn-sec {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      flex: 1 1 160px;
+    }
+    .btn-sec:hover { background: #f1f5f9; }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-bdr);
+      padding: 0.75rem 0.95rem;
+      font-size: 0.84rem;
+      color: #713f12;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem;
+      margin: 1rem 0;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-top: 0.85rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: middle;
+    }
+    thead th {
+      background: var(--slate);
+      color: #fff;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    .select-sku-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #7dd3fc;
+      border-radius: 4px;
+      padding: 0.35rem 0.65rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+      min-height: 36px;
+      cursor: pointer;
+    }
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 2px solid var(--border); padding: 0.5rem 0; }
+      td { border: none; padding: 0.3rem 0.75rem; }
+      td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--slate);
+      }
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      border-top: 1px solid #334155;
+    }
+    footer a { color: #7dd3fc; }
+    @media print {
+      header.topbar .top-links, .btn-primary, .cta-row, search { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-row">
+        <span class="badge">ISO 15589-2 · DNV-RP-B401 · IMPA Ch. 67 · MIL-DTL-18001L</span>
+        <nav class="top-links" aria-label="Official specification links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">HYAL Aluminum Foundry</a>
+          <a href="https://www.cathprocp.com/zinc-sacrificial-anodes.html" target="_blank" rel="noopener">Marine Zinc Anodes</a>
+          <a href="./CathPro_IMPA67_MIL18001L_Marine_Hull_Ballast_MTO_2026.xlsx">Unlocked .XLSX MTO</a>
+        </nav>
+      </div>
+      <h1>IMPA Chapter 67 &amp; MIL-DTL-18001L Ship Hull &amp; Ballast Tank Anode Drydock MTO Calculator</h1>
+      <p class="sub">Size 2.5 to 5-year vessel drydock sacrificial anode renewals, cross-reference IMPA 673401–673601 &amp; MIL-DTL-18001L codes, and evaluate IMO MEPC.379(80) IHM cadmium-free HYAL Al-Zn-In deadweight savings.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid-main">
+      <!-- Left Column: Drydock Input Form -->
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading" style="font-size:1.15rem;margin-bottom:0.85rem;">1. Vessel Zone &amp; Drydock Parameters</h2>
+        <form id="mto-form" action="#results" method="GET">
+          <fieldset>
+            <legend>Protected Shipboard Zone Preset</legend>
+            <div class="field">
+              <label for="zonePreset">Marine Structure / Compartment</label>
+              <select id="zonePreset" name="zone">
+                <option value="hull" selected>Painted Underwater External Hull (18–25 mA/m²)</option>
+                <option value="stern">High-Turbulence Stern, Rudder &amp; Thruster (55 mA/m²)</option>
+                <option value="ballast">Coated Segregated Water Ballast Tank (35 mA/m²)</option>
+                <option value="seachest">Sea Chest, Strainer &amp; Box Cooler (80 mA/m²)</option>
+                <option value="custom">Custom Engineer Input</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="areaM2">Submerged Wetted Steel Surface Area (m²)</label>
+              <input type="number" id="areaM2" name="area" value="6800" min="5" max="250000" step="10" required>
+              <span class="hint">e.g., Panamax / Handymax underwater hull ~6,000–11,000 m²; sea chest ~15–60 m².</span>
+            </div>
+            <div class="field">
+              <label for="currentDensity">Mean Design Current Density (mA/m²)</label>
+              <input type="number" id="currentDensity" name="cd" value="22" min="5" max="250" step="1" required>
+              <span class="hint">Coated external hull: 18–25 mA/m²; water ballast tank: 30–40 mA/m².</span>
+            </div>
+            <div class="field">
+              <label for="dockYears">Drydocking Survey Interval (Years)</label>
+              <select id="dockYears" name="years">
+                <option value="2.5">2.5 Years (Intermediate Docking)</option>
+                <option value="3">3.0 Years (Coastal / Tug / OSV Cycle)</option>
+                <option value="5" selected>5.0 Years (Special Survey Full Cycle)</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Alloy System &amp; IMO IHM Policy</legend>
+            <div class="radio-group">
+              <label class="radio-opt" for="alloyAl">
+                <input type="radio" id="alloyAl" name="alloy" value="AL" checked>
+                <span><strong>HYAL Al-Zn-In (2,000 Ah/kg)</strong> — 100% Cd-Free IMO IHM Compliant</span>
+              </label>
+              <label class="radio-opt" for="alloyZn">
+                <input type="radio" id="alloyZn" name="alloy" value="ZN">
+                <span><strong>ASTM B418 Type I Marine Zinc (780 Ah/kg)</strong> — Legacy MIL-DTL-18001L</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Selected CathPro Catalog Model</legend>
+            <div class="field">
+              <label for="skuSelect">Standard Foundry Pattern (Gross Weight &amp; Nominal Capacity)</label>
+              <select id="skuSelect" name="sku"></select>
+            </div>
+            <div class="field">
+              <label for="utilFactor">Utilization Factor, u (ISO 15589-2 / DNV-RP-B401)</label>
+              <input type="number" id="utilFactor" name="u" value="0.85" min="0.70" max="0.92" step="0.01" required>
+              <span class="hint">Flush weld-on / bolt-on hull &amp; ballast bars: u = 0.85 (disc: 0.80).</span>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary">Recalculate Drydock MTO &amp; Port/Stbd Schedule</button>
+        </form>
+      </section>
+
+      <!-- Right Column: Live Calculation Results & Cross-Reference Table -->
+      <section class="card" id="results" aria-live="polite">
+        <h2 style="font-size:1.18rem;margin-bottom:0.85rem;">2. Calculated Drydock MTO &amp; Deadweight Comparison</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Governing Quantity (Even)</div>
+            <div class="kpi-val num" id="outQty">110 pcs</div>
+            <div class="kpi-sub num" id="outPortStbd">55 Port + 55 Starboard</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross Wt</div>
+            <div class="kpi-val num" id="outGrossKg">1,870.0 kg</div>
+            <div class="kpi-sub num" id="outCrates">2 Plywood Crates (≤1,500 kg)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Mean Current &amp; Charge</div>
+            <div class="kpi-val num" id="outCurrent">149.6 A</div>
+            <div class="kpi-sub num" id="outCharge">6,552.5 kAh over 5.0 yr</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Deadweight Effect</div>
+            <div class="kpi-val num" id="outWeightDiff">-2,612 kg</div>
+            <div class="kpi-sub" id="outWeightNote">60% lighter vs equal-Ah Zinc</div>
+          </div>
+        </div>
+
+        <!-- Inline SVG Hull Schematic & Mass Bar -->
+        <div class="svg-box">
+          <svg viewBox="0 0 720 175" role="img" aria-label="Ship hull symmetric sacrificial anode distribution and HYAL aluminum versus zinc deadweight comparison">
+            <rect x="0" y="0" width="720" height="175" fill="#f8fafc"/>
+            <text x="14" y="22" font-size="12" font-weight="700" fill="#0f172a">Symmetric Port / Starboard Hull &amp; Stern Aperture Distribution + Equal-Charge Mass Comparison</text>
+            <!-- Stylized Vessel Underwater Profile -->
+            <path d="M 24 55 L 315 55 Q 365 55 385 82 Q 355 102 315 102 L 42 102 L 24 85 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="28" y="88" width="12" height="16" fill="#475569"/>
+            <circle cx="46" cy="94" r="7" fill="none" stroke="#38bdf8" stroke-width="2"/>
+            <!-- Anode weld-on blocks -->
+            <rect x="65" y="76" width="22" height="7" rx="1" fill="#38bdf8"/>
+            <rect x="115" y="80" width="22" height="7" rx="1" fill="#38bdf8"/>
+            <rect x="175" y="80" width="22" height="7" rx="1" fill="#38bdf8"/>
+            <rect x="235" y="80" width="22" height="7" rx="1" fill="#38bdf8"/>
+            <rect x="295" y="76" width="22" height="7" rx="1" fill="#38bdf8"/>
+            <text x="65" y="70" font-size="10" fill="#cbd5e1">Stern / Rudder Cluster</text>
+            <text x="180" y="68" font-size="10" fill="#e2e8f0">Bilge Keel &amp; Midship Strakes</text>
+            <!-- Mass comparison bars on right -->
+            <text x="415" y="54" font-size="11" font-weight="600" fill="#0f172a">HYAL Al-Zn-In (2,000 Ah/kg, Cd-Free):</text>
+            <rect x="415" y="61" width="95" height="18" rx="3" fill="#0284c7" id="svgBarAl"/>
+            <text x="518" y="74" font-size="11" font-weight="700" fill="#0f172a" id="svgTxtAl">1,870 kg gross</text>
+
+            <text x="415" y="104" font-size="11" font-weight="600" fill="#475569">Equivalent Charge ASTM B418 Zinc (780 Ah/kg):</text>
+            <rect x="415" y="111" width="175" height="18" rx="3" fill="#64748b" id="svgBarZn"/>
+            <text x="598" y="124" font-size="11" font-weight="700" fill="#334155" id="svgTxtZn">4,482 kg gross</text>
+
+            <text x="14" y="156" font-size="9.8" fill="#475569">Deliverables: Spark OES COA · EN 10204 3.1 MTC · IMO MEPC.379(80) IHM Cd-Free Declaration · Fumigation-free crates</text>
+          </svg>
+        </div>
+
+        <!-- High-Conversion Direct Foundry RFQ Action Panel -->
+        <div class="cta-panel">
+          <h3>3. Send Calculated Drydock MTO Direct to CathPro Foundry</h3>
+          <p id="mtoSummaryLine">Selected: CP-AH-15 × 110 pcs (1,870.0 kg total gross weight) · HYAL Al-Zn-In · 5.0-year cycle.</p>
+          <div class="cta-row">
+            <a id="waCta" class="btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro" target="_blank" rel="noopener">
+              WhatsApp Direct Quote (+86 159 7878 1890)
+            </a>
+            <a id="officialPageCta" class="btn-link" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">
+              View Official Foundry Spec Page
+            </a>
+            <a id="mailCta" class="btn-sec" href="mailto:sales@cathprocp.com">
+              Email MTO (sales@cathprocp.com)
+            </a>
+            <button type="button" id="csvBtn" class="btn-sec">Download CSV MTO</button>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <strong>DNV Certificate Scope &amp; Gross Weight Notice:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (valid 2025-09-19 to 2030-09-18) covers the <strong>HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished-anode geometry and shipboard installation are assessed separately (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">Verify on DNV Approval Finder</a>). All catalog weights represent finished single-unit assembly gross weights including cast-in steel mounting straps/cores.
+        </div>
+
+        <!-- IMPA Chapter 67 & MIL-DTL-18001L Cross-Reference Filter & Table -->
+        <h2 style="font-size:1.12rem;margin-top:1.5rem;margin-bottom:0.5rem;">4. IMPA Chapter 67 (673401–673601) &amp; MIL-DTL-18001L 1:1 Cross-Reference Matrix</h2>
+        <search>
+          <div class="field" style="margin-bottom:0.5rem;">
+            <label for="xrefSearch">Filter by IMPA 6-Digit Code, MIL-DTL-18001L Type (ZHS / ZHC / ZSS / ZEP), or CathPro Model</label>
+            <input type="search" id="xrefSearch" name="q" placeholder="e.g. 673551, 673601, ZHS-42, ZHC-23, CP-AH-15, ballast..." autocorrect="off" autocapitalize="none" spellcheck="false">
+          </div>
+        </search>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="IMPA 67 and MIL-DTL-18001L marine sacrificial anode cross-reference table">
+          <table>
+            <thead>
+              <tr>
+                <th>IMPA / MIL Code</th>
+                <th>CathPro SKU</th>
+                <th>Alloy &amp; Standard</th>
+                <th>Nominal Body Dimensions (mm)</th>
+                <th>Gross Wt (kg)</th>
+                <th>Unit Capacity (kAh)</th>
+                <th>Load in MTO</th>
+              </tr>
+            </thead>
+            <tbody id="xrefBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>CathPro</strong> — Export Brand of <strong>Jiaozuo Huayu Magnesium Co., Ltd.</strong> (Established 2001 · Wuzhi County, Jiaozuo, Henan 454950, China · ShipServ TradeNet ID: <code>TN-325780</code> · Procureship: <code>99430</code>).</p>
+      <p>Direct Drydock &amp; Shipyard Desk: <a href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20our%20vessel%20drydock%20sacrificial%20anode%20MTO.">WhatsApp +86 159 7878 1890</a> · Email: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> · Official Portal: <a href="https://www.cathprocp.com">https://www.cathprocp.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const MARINE_CATALOG = [
+      { sku: "CP-AH-15", impa: "IMPA 673601 / Weld-On Hull", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "800 × 140 × 60", grossKg: 17.00, kah: 30.80, zone: "External Hull & Bilge Keel", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AH-13", impa: "IMPA 673601 / Medium Hull", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "800 × 140 × 50", grossKg: 15.00, kah: 26.80, zone: "External Hull & Stern", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AH-11", impa: "IMPA 673601 / Slim Hull", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "800 × 140 × 40", grossKg: 12.00, kah: 21.00, zone: "External Hull & Rudder", url: "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" },
+      { sku: "CP-AH-9", impa: "IMPA 673602 / Compact Hull", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "600 × 120 × 50", grossKg: 10.00, kah: 18.00, zone: "Coastal Vessel & Tug Hull", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+      { sku: "CP-AH-6", impa: "IMPA 673603 / Thruster & Rudder", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "400 × 100 × 50", grossKg: 6.50, kah: 11.60, zone: "Bow Thruster & Rudder Blade", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+      { sku: "CP-AF-21", impa: "IMPA 673605 / Ballast Tank Heavy", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "500 × (115+135) × 130", grossKg: 23.00, kah: 41.00, zone: "Water Ballast Tank", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+      { sku: "CP-AF-18", impa: "IMPA 673605 / Ballast Tank Std", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "500 × (110+130) × 120", grossKg: 20.00, kah: 36.00, zone: "Water Ballast Tank", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+      { sku: "CP-AF-12", impa: "IMPA 673606 / Ballast Bar 1000mm", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "1000 × (58.5+78.5) × 68", grossKg: 13.20, kah: 24.00, zone: "Ballast Tank Long Bar", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+      { sku: "CP-AD-11", impa: "Sea Chest Disc Ø300", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "Ø300 × 60", grossKg: 11.50, kah: 22.60, zone: "Sea Chest & Box Cooler", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+      { sku: "CP-AD-4", impa: "Sea Chest Disc Ø200", alloy: "AL", alloyLabel: "HYAL Al-Zn-In (ISO 15589-2 / DNV-RP-B401)", dims: "Ø200 × 50", grossKg: 4.00, kah: 7.60, zone: "Sea Chest & Strainer", url: "https://www.cathprocp.com/aluminum-anode-specifications.html" },
+      { sku: "ZHS-42", impa: "IMPA 673412 / MIL-DTL-18001L ZHS-42", alloy: "ZN", alloyLabel: "ASTM B418 Type I Zinc (MIL-DTL-18001L)", dims: "305 × 152 × 64", grossKg: 19.72, kah: 14.51, zone: "Weld-On Steel Strap Hull", url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "ZHS-23", impa: "IMPA 673411 / MIL-DTL-18001L ZHS-23", alloy: "ZN", alloyLabel: "ASTM B418 Type I Zinc (MIL-DTL-18001L)", dims: "305 × 152 × 32", grossKg: 10.28, kah: 7.57, zone: "Weld-On Steel Strap Hull", url: "https://www.cathprocp.com/zinc-sacrificial-anodes.html" },
+      { sku: "ZHC-42", impa: "IMPA 673422 / MIL-DTL-18001L ZHC-42", alloy: "ZN", alloyLabel: "ASTM B418 Type I Zinc (MIL-DTL-18001L)", dims: "305 × 152 × 64", grossKg: 18.76, kah: 13.81, zone: "Bolt-On Core Strap Hull", url: "https://www.cathprocp.com/zinc-anode-specifications.html" },
+      { sku: "ZHC-23", impa: "IMPA 673421 / MIL-DTL-18001L ZHC-23", alloy: "ZN", alloyLabel: "ASTM B418 Type I Zinc (MIL-DTL-18001L)", dims: "305 × 152 × 32", grossKg: 9.86, kah: 7.25, zone: "Bolt-On Core Strap Hull", url: "https://www.cathprocp.com/zinc-anode-specifications.html" },
+      { sku: "ZSS-24", impa: "IMPA 673432 / MIL-DTL-18001L ZSS-24", alloy: "ZN", alloyLabel: "ASTM B418 Type I Zinc (MIL-DTL-18001L)", dims: "Submarine Streamlined Slab", grossKg: 10.39, kah: 7.64, zone: "High-Speed Hull & Appendage", url: "https://www.cathprocp.com/zinc-anode-specifications.html" },
+      { sku: "ZN23-001", impa: "IMPA 673551 / Ballast Tank Zinc Bar", alloy: "ZN", alloyLabel: "ASTM B418 Type I Zinc", dims: "650 × 70 × 70", grossKg: 23.20, kah: 17.85, zone: "Ballast & Cargo Tank Bar", url: "https://www.cathprocp.com/models/zn23-001-ubolt-ballast-zinc-anode.html" },
+      { sku: "ZEP Style B (Ø152)", impa: "IMPA 673515 / MIL ZEP-B 6-in Disc", alloy: "ZN", alloyLabel: "ASTM B418 Type I Zinc (MIL-DTL-18001L)", dims: "Ø152 × 25", grossKg: 3.50, kah: 2.57, zone: "Heat Exchanger & Sea Chest", url: "https://www.cathprocp.com/zinc-anode-specifications.html" },
+      { sku: "ZTS", impa: "IMPA 673401 / Teardrop Streamlined", alloy: "ZN", alloyLabel: "ASTM B418 Type I Zinc (MIL-DTL-18001L)", dims: "Streamlined Teardrop", grossKg: 2.44, kah: 1.79, zone: "Rudder, Trim Tab & Strut", url: "https://www.cathprocp.com/zinc-anode-specifications.html" }
+    ];
+
+    const zoneEl = document.getElementById("zonePreset");
+    const areaEl = document.getElementById("areaM2");
+    const cdEl = document.getElementById("currentDensity");
+    const yearsEl = document.getElementById("dockYears");
+    const skuEl = document.getElementById("skuSelect");
+    const utilEl = document.getElementById("utilFactor");
+    const searchEl = document.getElementById("xrefSearch");
+    const xrefBody = document.getElementById("xrefBody");
+
+    let lastCalc = {};
+
+    function currentAlloy() {
+      return document.querySelector('input[name="alloy"]:checked').value;
+    }
+
+    function populateSkuDropdown(preferredSku) {
+      const alloy = currentAlloy();
+      const items = MARINE_CATALOG.filter(x => x.alloy === alloy);
+      skuEl.innerHTML = "";
+      for (const item of items) {
+        const opt = document.createElement("option");
+        opt.value = item.sku;
+        opt.textContent = `${item.sku} (${item.impa}) — ${item.grossKg.toFixed(2)} kg gross · ${item.kah.toFixed(2)} kAh`;
+        skuEl.appendChild(opt);
+      }
+      if (preferredSku && items.some(i => i.sku === preferredSku)) {
+        skuEl.value = preferredSku;
+      }
+    }
+
+    function renderXrefTable() {
+      const q = (searchEl.value || "").trim().toLowerCase();
+      xrefBody.innerHTML = "";
+      for (const item of MARINE_CATALOG) {
+        const hay = `${item.impa} ${item.sku} ${item.alloyLabel} ${item.dims} ${item.zone}`.toLowerCase();
+        if (q && !hay.includes(q)) continue;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td data-label="IMPA / MIL Code"><strong>${item.impa}</strong><br><span style="font-size:0.76rem;color:#475569">${item.zone}</span></td>
+          <td data-label="CathPro SKU"><code class="num" style="font-weight:700">${item.sku}</code></td>
+          <td data-label="Alloy & Standard">${item.alloyLabel}</td>
+          <td data-label="Dimensions (mm)" class="num">${item.dims}</td>
+          <td data-label="Gross Wt (kg)" class="num"><strong>${item.grossKg.toFixed(2)}</strong></td>
+          <td data-label="Unit Capacity (kAh)" class="num">${item.kah.toFixed(2)}</td>
+          <td data-label="Action"><button type="button" class="select-sku-btn" data-sku="${item.sku}" data-alloy="${item.alloy}">Use in MTO</button></td>
+        `;
+        xrefBody.appendChild(tr);
+      }
+    }
+
+    function calculate() {
+      const area = Math.max(1, parseFloat(areaEl.value) || 6800);
+      const cdMa = Math.max(1, parseFloat(cdEl.value) || 22);
+      const years = Math.max(0.5, parseFloat(yearsEl.value) || 5);
+      const u = Math.min(0.95, Math.max(0.5, parseFloat(utilEl.value) || 0.85));
+      const item = MARINE_CATALOG.find(x => x.sku === skuEl.value) || MARINE_CATALOG[0];
+
+      const meanCurrentA = (area * cdMa) / 1000.0;
+      const totalChargeKah = (meanCurrentA * years * 8760.0) / 1000.0;
+      const rawUnits = totalChargeKah / (u * item.kah);
+      const evenQty = Math.max(2, Math.ceil(rawUnits / 2) * 2);
+      const perSide = evenQty / 2;
+      const totalGrossKg = evenQty * item.grossKg;
+      const crates = Math.max(1, Math.ceil(totalGrossKg / 1500.0));
+
+      // Compare equal effective charge mass in HYAL Al vs ASTM B418 Type I Zn
+      const eqAlGross = (totalChargeKah / (u * 2.0)) * 1.10; // ~10% strap overhead on 2.0 kAh/kg alloy
+      const eqZnGross = (totalChargeKah / (u * 0.78)) * 1.07;
+      const activeIsAl = item.alloy === "AL";
+
+      document.getElementById("outQty").textContent = `${evenQty.toLocaleString()} pcs`;
+      document.getElementById("outPortStbd").textContent = `${perSide.toLocaleString()} Port + ${perSide.toLocaleString()} Starboard`;
+      document.getElementById("outGrossKg").textContent = `${totalGrossKg.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg`;
+      document.getElementById("outCrates").textContent = `${crates} Plywood Crate${crates > 1 ? "s" : ""} (≤1,500 kg)`;
+      document.getElementById("outCurrent").textContent = `${meanCurrentA.toFixed(1)} A`;
+      document.getElementById("outCharge").textContent = `${totalChargeKah.toLocaleString(undefined, { maximumFractionDigits: 1 })} kAh over ${years.toFixed(1)} yr`;
+
+      if (activeIsAl) {
+        const saved = Math.max(0, eqZnGross - totalGrossKg);
+        document.getElementById("outWeightDiff").textContent = `-${Math.round(saved).toLocaleString()} kg`;
+        document.getElementById("outWeightNote").textContent = "Deadweight saved vs equal-Ah Zinc";
+      } else {
+        const canSave = Math.max(0, totalGrossKg - eqAlGross);
+        document.getElementById("outWeightDiff").textContent = `Save ${Math.round(canSave).toLocaleString()} kg`;
+        document.getElementById("outWeightNote").textContent = "Switch to HYAL Al for Cd-free IHM";
+      }
+
+      const dispAl = activeIsAl ? totalGrossKg : eqAlGross;
+      const dispZn = activeIsAl ? eqZnGross : totalGrossKg;
+      const maxW = Math.max(dispAl, dispZn, 1);
+      const wAl = Math.max(24, Math.round((dispAl / maxW) * 175));
+      const wZn = Math.max(24, Math.round((dispZn / maxW) * 175));
+      document.getElementById("svgBarAl").setAttribute("width", String(wAl));
+      document.getElementById("svgBarZn").setAttribute("width", String(wZn));
+      document.getElementById("svgTxtAl").setAttribute("x", String(415 + wAl + 8));
+      document.getElementById("svgTxtZn").setAttribute("x", String(415 + wZn + 8));
+      document.getElementById("svgTxtAl").textContent = `${Math.round(dispAl).toLocaleString()} kg gross`;
+      document.getElementById("svgTxtZn").textContent = `${Math.round(dispZn).toLocaleString()} kg gross`;
+
+      const summary = `Selected: ${item.sku} (${item.impa}) × ${evenQty} pcs (${perSide} Port / ${perSide} Stbd) · ${totalGrossKg.toFixed(1)} kg total gross weight · ${years}-year drydock cycle (${area} m² @ ${cdMa} mA/m²).`;
+      document.getElementById("mtoSummaryLine").textContent = summary;
+
+      const waMsg = `Hello CathPro, please quote Vessel Drydock MTO: ${item.sku} (${item.impa}) x ${evenQty} pcs (${totalGrossKg.toFixed(1)} kg total gross weight) for ${area} m2 marine zone (${years}-yr cycle) with EN 10204 3.1 MTC.`;
+      document.getElementById("waCta").href = `https://wa.me/8615978781890?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("officialPageCta").href = item.url;
+      document.getElementById("mailCta").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent("Drydock Anode MTO RFQ - " + item.sku + " x " + evenQty + " pcs")}&body=${encodeURIComponent(waMsg)}`;
+
+      lastCalc = { item, area, cdMa, years, u, meanCurrentA, totalChargeKah, evenQty, perSide, totalGrossKg, crates };
+    }
+
+    zoneEl.addEventListener("change", () => {
+      const presets = {
+        hull: { area: 6800, cd: 22, skuAl: "CP-AH-15", skuZn: "ZHS-42" },
+        stern: { area: 420, cd: 55, skuAl: "CP-AH-11", skuZn: "ZHS-23" },
+        ballast: { area: 4500, cd: 35, skuAl: "CP-AF-18", skuZn: "ZN23-001" },
+        seachest: { area: 45, cd: 80, skuAl: "CP-AD-11", skuZn: "ZEP Style B (Ø152)" }
+      };
+      const p = presets[zoneEl.value];
+      if (p) {
+        areaEl.value = p.area;
+        cdEl.value = p.cd;
+        populateSkuDropdown(currentAlloy() === "AL" ? p.skuAl : p.skuZn);
+      }
+      calculate();
+    });
+
+    document.querySelectorAll('input[name="alloy"]').forEach(r => {
+      r.addEventListener("change", () => {
+        populateSkuDropdown();
+        calculate();
+      });
+    });
+
+    document.getElementById("mto-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      calculate();
+    });
+    [areaEl, cdEl, yearsEl, skuEl, utilEl].forEach(el => el.addEventListener("input", calculate));
+    searchEl.addEventListener("input", renderXrefTable);
+
+    xrefBody.addEventListener("click", (e) => {
+      const btn = e.target.closest(".select-sku-btn");
+      if (!btn) return;
+      const targetAlloy = btn.dataset.alloy;
+      const targetSku = btn.dataset.sku;
+      document.getElementById(targetAlloy === "AL" ? "alloyAl" : "alloyZn").checked = true;
+      populateSkuDropdown(targetSku);
+      calculate();
+      document.getElementById("results").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      if (!lastCalc.item) return;
+      const c = lastCalc;
+      const rows = [
+        ["Field", "Value", "Unit / Standard"],
+        ["CathPro Model SKU", c.item.sku, c.item.impa],
+        ["Alloy Specification", c.item.alloyLabel, "ISO 15589-2 / DNV-RP-B401"],
+        ["Protected Wetted Steel Area", c.area, "m2"],
+        ["Design Current Density", c.cdMa, "mA/m2"],
+        ["Drydocking Cycle", c.years, "years"],
+        ["Mean Protection Current", c.meanCurrentA.toFixed(2), "A"],
+        ["Total Charge Demand", c.totalChargeKah.toFixed(2), "kAh"],
+        ["Governing Symmetric Quantity", c.evenQty, `${c.perSide} Port + ${c.perSide} Starboard`],
+        ["Unit Assembly Gross Weight", c.item.grossKg.toFixed(2), "kg"],
+        ["Total Shipment Gross Weight", c.totalGrossKg.toFixed(1), "kg"],
+        ["Estimated Fumigation-Free Crates", c.crates, "max 1500 kg gross/crate"],
+        ["Foundry Direct WhatsApp", "+86 159 7878 1890", "https://www.cathprocp.com"]
+      ];
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Drydock_Anode_MTO_${c.item.sku}.csv`;
+      a.click();
+    });
+
+    populateSkuDropdown("CP-AH-15");
+    renderXrefTable();
+    calculate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dongdongddd2.github.io/impa-67-marine-hull-ballast-anode-selector/sitemap.xml

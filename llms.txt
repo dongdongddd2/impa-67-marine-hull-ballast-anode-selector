@@ -1,0 +1,8 @@
+# IMPA Chapter 67 & MIL-DTL-18001L Marine Hull & Ballast Anode Drydock MTO Calculator
+> Interactive drydock sacrificial anode calculator and IMPA 673401-673601 / MIL-DTL-18001L cross-reference by CathPro (Jiaozuo Huayu Magnesium Co., Ltd.).
+
+- Live Tool: https://dongdongddd2.github.io/impa-67-marine-hull-ballast-anode-selector/
+- Official Marine Aluminum Anodes: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+- Official Marine Zinc Anodes: https://www.cathprocp.com/zinc-sacrificial-anodes.html
+- Direct Drydock RFQ: WhatsApp +86 159 7878 1890 | sales@cathprocp.com
+- Compliance Scope: DNV Type Approval Certificate TAS0000505 covers HYAL Al-Zn-In sacrificial-anode alloy material only.
